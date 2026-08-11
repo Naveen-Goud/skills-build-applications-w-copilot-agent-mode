@@ -1,6 +1,16 @@
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import './App.css'
 
+const getApiBaseUrl = () => {
+  const codespaceName = import.meta.env.VITE_CODESPACE_NAME;
+
+  if (codespaceName) {
+    return `https://${codespaceName}-8000.app.github.dev`;
+  }
+
+  return 'http://localhost:8000';
+};
+
 function Home() {
   return (
     <div className="container py-5">
@@ -15,6 +25,7 @@ function Home() {
             <button className="btn btn-success btn-lg">View leaderboard</button>
             <button className="btn btn-outline-success btn-lg">Log activity</button>
           </div>
+          <div className="mt-4 small text-muted">API base: {getApiBaseUrl()}</div>
         </div>
       </div>
     </div>
