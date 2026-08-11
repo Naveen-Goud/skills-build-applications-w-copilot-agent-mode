@@ -4,16 +4,16 @@ import './App.css'
 function Home() {
   return (
     <div className="container py-5">
-      <div className="card shadow-sm border-0">
+      <div className="card shadow-sm border-0 bg-light rounded-4">
         <div className="card-body p-5">
-          <span className="badge bg-primary mb-3">OctoFit Tracker</span>
-          <h1 className="display-5 fw-bold">Welcome to your fitness hub</h1>
-          <p className="lead text-muted">
-            Track workouts, monitor team progress, and stay motivated with your goals.
+          <span className="badge bg-success mb-3 px-3 py-2">OctoFit Tracker</span>
+          <h1 className="display-5 fw-bold text-dark mb-3">Build healthy habits together</h1>
+          <p className="lead text-secondary mb-4">
+            Track workouts, support your team, and turn fitness into a fun daily challenge.
           </p>
-          <div className="d-flex gap-3 mt-4">
-            <button className="btn btn-primary">View leaderboard</button>
-            <button className="btn btn-outline-primary">Log activity</button>
+          <div className="d-flex gap-3 flex-wrap">
+            <button className="btn btn-success btn-lg">View leaderboard</button>
+            <button className="btn btn-outline-success btn-lg">Log activity</button>
           </div>
         </div>
       </div>
@@ -24,7 +24,7 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div className="container">
           <span className="navbar-brand fw-bold">OctoFit</span>
           <div className="navbar-nav ms-auto">
@@ -37,8 +37,8 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/leaderboard" element={<div className="container py-5"><h2>Leaderboard</h2><p>Coming soon.</p></div>} />
-        <Route path="/workouts" element={<div className="container py-5"><h2>Workouts</h2><p>Coming soon.</p></div>} />
+        <Route path="/leaderboard" element={<div className="container py-5"><h2>Leaderboard</h2><p className="text-secondary">Friendly competition is on the way.</p></div>} />
+        <Route path="/workouts" element={<div className="container py-5"><h2>Workouts</h2><p className="text-secondary">Personalized challenges will appear here.</p></div>} />
       </Routes>
     </BrowserRouter>
   )

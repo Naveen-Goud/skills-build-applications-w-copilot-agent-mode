@@ -1,15 +1,8 @@
-import express from 'express';
 import mongoose from 'mongoose';
+import app from './app.js';
 
-const app = express();
 const PORT = 8000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/octofit_db';
-
-app.use(express.json());
-
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', message: 'OctoFit Tracker backend is running' });
-});
 
 async function startServer() {
   try {
