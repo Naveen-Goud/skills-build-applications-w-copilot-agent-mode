@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #f4fbf6 0%, #eafaf1 100%);
+  color: #1f2937;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card {
+  max-width: 900px;
+  margin: 3rem auto;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+}
