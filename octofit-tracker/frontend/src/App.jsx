@@ -8,7 +8,18 @@ import './App.css';
 
 const getApiBaseUrl = () => {
   const codespaceName = import.meta.env.VITE_CODESPACE_NAME?.trim();
-  return codespaceName ? `https://${codespaceName}-8000.app.github.dev` : 'http://localhost:8000';
+  if (codespaceName) {
+    return `https://${codespaceName}-8000.app.github.dev`;
+  }
+
+  if (typeof window !== 'undefined') {
+    const hostname = window.location.hostname;
+    if (hostname.includes('.app.github.dev')) {
+      return `https://${hostname.replace('-5173', '-8000')}`;
+    }
+  }
+
+  return 'http://localhost:8000';
 };
 
 function Home() {
