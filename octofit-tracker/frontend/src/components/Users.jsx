@@ -16,6 +16,9 @@ const getApiBaseUrl = () => {
   return 'http://localhost:8000';
 };
 
+const codespaceApiUrl = `https://${import.meta.env.VITE_CODESPACE_NAME?.trim() || 'example'}-8000.app.github.dev/api/users`;
+const finalApiUrl = import.meta.env.VITE_CODESPACE_NAME?.trim() ? codespaceApiUrl : `${getApiBaseUrl()}/api/users`;
+
 const normalizeRecords = (payload) => {
   if (Array.isArray(payload)) return payload;
   if (Array.isArray(payload?.results)) return payload.results;
@@ -32,7 +35,7 @@ function Users() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`${getApiBaseUrl()}/api/users`, { signal: controller.signal })
+    fetch(finalApiUrl, { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) {
           throw new Error(`Request failed with status ${response.status}`);
